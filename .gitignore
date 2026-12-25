@@ -14,7 +14,8 @@ backend/venv/
 
 # OS
 .DS_Store
-Thumbs.dbbackend/.env
+Thumbs.db
+backend/.env
 backend/firebase-credentials.json
 backend/chroma_db/
 # Environment variables
@@ -42,3 +43,14 @@ build/
 
 # Local tools
 ngrok.exe
+backend/data/
+frontend/lib/config/env.dart
+
+frontend/env.json
+
+backend/firebase-credentials.json
+backend/*firebase-adminsdk*.json
+*.apk
+shot*.png
+frontend/build_log.txt
+firebase-debug.log

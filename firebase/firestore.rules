@@ -1,0 +1,54 @@
+rules_version = '2';
+// HostelSwap Firestore rules.
+// Clients may only READ what they are entitled to. All writes that carry business
+// rules (requests, interests, matches, messages, profiles) go through the FastAPI
+// backend using the Admin SDK, which bypasses these rules.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function me() { return request.auth.uid; }
+    function isParticipant() { return signedIn() && me() in resource.data.participants; }
+
+    match /hostels/{code}          { allow read: if true; allow write: if false; }
+    match /hostel_policies/{id}    { allow read: if true; allow write: if false; }
+
+    // Full profile (phone, registration number) – owner only.
+    match /profiles/{uid}          { allow read: if signedIn() && me() == uid; allow write: if false; }
+    // First name / hostel / verification – any signed-in student.
+    match /public_profiles/{uid}   { allow read: if signedIn(); allow write: if false; }
+    match /registration_numbers/{reg} { allow read, write: if false; }
+
+    // Request cards contain no PII.
+    match /swap_requests/{id}      { allow read: if signedIn(); allow write: if false; }
+    // Room numbers – owner only.
+    match /swap_private/{id}       { allow read: if signedIn() && resource.data.owner_id == me(); allow write: if false; }
+
+    match /interests/{id}          { allow read: if isParticipant(); allow write: if false; }
+    match /matches/{id}            { allow read: if isParticipant(); allow write: if false; }
+
+    match /conversations/{cid} {
+      allow read: if isParticipant();
+      allow write: if false;
+      match /messages/{mid} {
+        allow read: if signedIn() && me() in get(/databases/$(database)/documents/conversations/$(cid)).data.participants;
+        allow write: if false;
+      }
+    }
+
+    match /notifications/{id} {
+      allow read: if signedIn() && resource.data.user_id == me();
+      // Students may only mark their own notifications as read.
+      allow update: if signedIn() && resource.data.user_id == me()
+                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read_at']);
+      allow delete: if signedIn() && resource.data.user_id == me();
+      allow create: if false;
+    }
+
+    match /reports/{id} {
+      allow create: if signedIn() && request.resource.data.reporter_id == me()
+                    && request.resource.data.reason is string
+                    && request.resource.data.reason.size() >= 5 && request.resource.data.reason.size() <= 1000;
+      allow read, update, delete: if false;
+    }
+  }
+}

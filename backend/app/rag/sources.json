@@ -1,0 +1,141 @@
+﻿{
+    "_note":  "Knowledge sources for the LPU Hostel Assistant. official=true only for documents hosted on LPU-owned domains (lpu.in / happenings.lpu.in). Re-run `python -m app.rag.ingest` after editing.",
+    "sources":  [
+                    {
+                        "id":  "lpu-residence-page",
+                        "title":  "LPU Hostels \u0026 Residences (Residential Services page)",
+                        "url":  "https://www.lpu.in/student-services/residence.php",
+                        "type":  "html",
+                        "official":  true,
+                        "topics":  [
+                                       "fees",
+                                       "facilities",
+                                       "allowed items",
+                                       "residential rules"
+                                   ]
+                    },
+                    {
+                        "id":  "lpu-conditions-residential",
+                        "title":  "Conditions of availing Residential facility",
+                        "url":  "https://www.lpu.in/lpu-assets/download/conditions-for-availing-residential-facility.pdf",
+                        "type":  "pdf",
+                        "official":  true,
+                        "topics":  [
+                                       "room shifting",
+                                       "occupancy",
+                                       "cancellation",
+                                       "discipline"
+                                   ]
+                    },
+                    {
+                        "id":  "lpu-prospectus-part-c",
+                        "title":  "Prospectus 2026 â€“ Guidelines and Application Forms (Part C)",
+                        "url":  "https://www.lpu.in/lpu-assets/download/prospectus/guidelines-and-application-forms-part-c.pdf",
+                        "type":  "pdf",
+                        "official":  true,
+                        "max_pages":  80,
+                        "topics":  [
+                                       "room change",
+                                       "upgrade",
+                                       "downgrade",
+                                       "processing charges",
+                                       "refund"
+                                   ]
+                    },
+                    {
+                        "id":  "lpu-refund-policy-indian",
+                        "title":  "Refund Policy for Indian Applicants (2026)",
+                        "url":  "https://www.lpu.in/downloads/refund-policy-general.pdf",
+                        "type":  "pdf",
+                        "official":  true,
+                        "topics":  [
+                                       "refund",
+                                       "cancellation"
+                                   ]
+                    },
+                    {
+                        "id":  "lpu-refund-policy-international",
+                        "title":  "Refund Policy for International Students (July 2026)",
+                        "url":  "https://www.lpu.in/lpu-assets/download/international/refund-policy.pdf",
+                        "type":  "pdf",
+                        "official":  true,
+                        "topics":  [
+                                       "refund",
+                                       "international"
+                                   ]
+                    },
+                    {
+                        "id":  "lpu-intl-resident-guidelines",
+                        "title":  "General Guidelines for Resident Policy (International)",
+                        "url":  "https://www.lpu.in/lpu-assets/download/international/general-guidelines-for-resident-policy.pdf",
+                        "type":  "pdf",
+                        "official":  true,
+                        "topics":  [
+                                       "residential rules",
+                                       "international"
+                                   ]
+                    },
+                    {
+                        "id":  "lpu-sdg11",
+                        "title":  "LPU SDG 11 â€“ Sustainable Cities and Communities",
+                        "url":  "https://www.lpu.in/SUSTAINABLE/sdg11/sustainable-cities-and-communities.php",
+                        "type":  "html",
+                        "official":  true,
+                        "topics":  [
+                                       "campus housing",
+                                       "safety"
+                                   ]
+                    },
+                    {
+                        "id":  "lpu-anti-harassment",
+                        "title":  "LPU Guidelines on Anti-Harassment",
+                        "url":  "https://www.lpu.in/SUSTAINABLE/sdg10/guidelines-on-anti-harassment.php",
+                        "type":  "html",
+                        "official":  true,
+                        "topics":  [
+                                       "harassment",
+                                       "complaints",
+                                       "safety"
+                                   ]
+                    },
+                    {
+                        "id":  "lpu-happenings-hosteller",
+                        "title":  "Perks of being a hosteller at LPU (LPU Happenings blog)",
+                        "url":  "https://happenings.lpu.in/perks-of-being-a-hosteller-at-lpu/",
+                        "type":  "html",
+                        "official":  false,
+                        "topics":  [
+                                       "timings",
+                                       "leave",
+                                       "late entry"
+                                   ],
+                        "note":  "University blog post, not a formal policy document."
+                    },
+                    {
+                        "id":  "lpu-happenings-safety",
+                        "title":  "How LPU is providing the safest environment (LPU Happenings blog)",
+                        "url":  "https://happenings.lpu.in/lpu-providing-safest-environment/",
+                        "type":  "html",
+                        "official":  false,
+                        "topics":  [
+                                       "timings",
+                                       "girls hostel",
+                                       "safety"
+                                   ],
+                        "note":  "University blog post, not a formal policy document."
+                    },
+                    {
+                        "id":  "lpu-hostel-handbook-2025-26-mirror",
+                        "title":  "Hostel Residents Handbook 2025-26 (student version) â€“ third-party mirror",
+                        "url":  "https://www.studocu.com/in/document/lovely-professional-university/computer-networks/hostel-residents-handbook-2024-25-student-guide-lpu/132162456",
+                        "type":  "html",
+                        "official":  false,
+                        "topics":  [
+                                       "room change",
+                                       "mutual transfer",
+                                       "UMS"
+                                   ],
+                        "note":  "Uploaded by a user to a third-party site; not hosted by LPU. Verify in UMS."
+                    }
+                ]
+}
