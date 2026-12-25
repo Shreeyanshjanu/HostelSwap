@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HostelSwap — find a verified hostel swap partner at LPU</title>
+<meta name="description" content="HostelSwap helps LPU students find a mutual hostel-room swap partner. Requests expire in 5 days, matches need both sides to confirm, and the assistant answers from official LPU documents with citations.">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&f[]=erode@500,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f3ee;--surface:#fffdf9;--ink:#1d2520;--muted:#5d675f;--line:#e2ddd3;--accent:#1f6f54;--accent-ink:#fff;--warm:#c8692c;--r:14px}
+@media (prefers-color-scheme:dark){:root{--bg:#121614;--surface:#1a201d;--ink:#e9ede9;--muted:#9aa59d;--line:#2c3530;--accent:#4fb48d;--accent-ink:#0c1a14;--warm:#e08a4f}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "General Sans",system-ui,sans-serif}
+a{color:var(--accent)}.hero>*,.flow>*,.grid3>*{min-width:0}h1,h2{overflow-wrap:break-word}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0}
+.brand{font-weight:700;font-size:18px;text-decoration:none;color:var(--ink)}
+nav .links a{margin-left:22px;color:var(--muted);text-decoration:none;font-weight:500}
+nav .links a:hover{color:var(--ink)}
+h1,h2{font-family:Erode,Georgia,serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(38px,6vw,64px);letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.6vw,40px);margin-bottom:12px}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;padding:56px 0 80px}
+.lede{font-size:19px;color:var(--muted);max-width:560px;margin:20px 0 28px}
+.btn{display:inline-flex;gap:8px;align-items:center;padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none;border:1px solid var(--line);color:var(--ink);background:var(--surface)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.note{font-size:14px;color:var(--muted);margin-top:16px}
+.phone{width:280px;margin:0 auto;border:10px solid var(--ink);border-radius:36px;background:var(--surface);padding:18px 14px;box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.phone .bar{font-size:12px;color:var(--muted);display:flex;justify-content:space-between;margin-bottom:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--bg)}
+.card b{display:block;font-size:15px}.card small{color:var(--muted)}
+.pill{display:inline-block;font-size:11px;font-weight:600;padding:2px 8px;border-radius:99px;background:color-mix(in srgb,var(--accent) 15%,transparent);color:var(--accent)}
+.pill.warm{background:color-mix(in srgb,var(--warm) 15%,transparent);color:var(--warm)}
+section{padding:72px 0;border-top:1px solid var(--line)}
+.sub{color:var(--muted);max-width:640px;margin:0 0 36px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.feat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.feat svg{width:26px;height:26px;color:var(--accent)}
+.feat h3{margin:12px 0 6px;font-size:18px}.feat p{margin:0;color:var(--muted);font-size:15px}
+/* interactive flow */
+.flow{display:grid;grid-template-columns:260px 1fr;gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.steps button{display:block;width:100%;text-align:left;font:inherit;padding:12px 14px;margin-bottom:8px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
+.steps button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.steps button span{font-weight:600;margin-right:8px}
+.stage h3{margin:0 0 8px;font-size:22px}.stage p{color:var(--muted)}
+.duo{display:flex;align-items:center;gap:16px;margin-top:20px;flex-wrap:wrap}
+.who{flex:1;min-width:160px;border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--bg)}
+.who .st{font-size:13px;margin-top:6px}
+.arrow{font-size:22px;color:var(--muted)}
+/* chart */
+.bars{display:grid;gap:10px;max-width:720px}
+.bar-row{display:grid;grid-template-columns:200px 1fr 50px;gap:12px;align-items:center;font-size:15px}
+.bar-track{height:14px;background:var(--line);border-radius:99px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);border-radius:99px;width:0;transition:width 1s ease}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:36px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.stat b{font-family:Erode,Georgia,serif;font-size:36px;display:block;line-height:1}
+.stat small{color:var(--muted)}
+.arch{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;overflow-x:auto}
+.disclaimer{background:color-mix(in srgb,var(--warm) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--warm) 35%,transparent);border-radius:var(--r);padding:20px 22px}
+footer{padding:40px 0;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+@media (max-width:860px){.hero,.flow{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.bar-row{grid-template-columns:120px 1fr 40px;font-size:13px}nav .links a:not(:last-child){display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<nav><a class="brand" href="#">HostelSwap</a><div class="links"><a href="#how">How it works</a><a href="#assistant">Assistant</a><a href="#tech">Tech</a><a href="https://github.com/Shreeyanshjanu/HostelSwap">GitHub</a></div></nav>
+
+<header class="hero">
+<div>
+<span class="pill">For LPU residents · Android</span>
+<h1 style="margin-top:14px">Find the student who wants your room.</h1>
+<p class="lede">Post the hostel you have and the one you want. HostelSwap finds students with the opposite request, and nothing is shared until both of you confirm the swap.</p>
+<div class="btns">
+<a class="btn primary" href="https://github.com/Shreeyanshjanu/HostelSwap/releases/latest">Download the APK</a>
+<a class="btn" href="https://github.com/Shreeyanshjanu/HostelSwap">View source</a>
+</div>
+<p class="note">HostelSwap only helps you find a partner. The hostel office still has to approve and carry out every change.</p>
+</div>
+<div class="phone" aria-label="App preview">
+<div class="bar"><span>9:41</span><span>HostelSwap</span></div>
+<div class="card"><span class="pill">2 matches</span><b>BH-3 → BH-6</b><small>Single seater · AC · expires in 4d</small></div>
+<div class="card"><span class="pill warm">Waiting for partner</span><b>Swap with a verified student</b><small>You confirmed · partner pending</small></div>
+<div class="card"><b>Ask the assistant</b><small>"Is the first hostel change free?" → Yes, after that it costs ₹1000 [1]</small></div>
+</div>
+</header>
+
+<section id="features">
+<h2>Built around the rules that matter</h2>
+<p class="sub">Each of these rules is checked by the server, so the app can't skip them.</p>
+<div class="grid3">
+<div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 7h11l-3-3M17 17H6l3 3"/></svg><h3>Reciprocal matching</h3><p>Your request only shows students who have the hostel you want and want the hostel you have.</p></div>
+<div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg><h3>Both sides must confirm</h3><p>Interest alone never creates a match. Contact details stay hidden until both students accept.</p></div>
+<div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>5-day expiry, 5-request cap</h3><p>Requests close automatically after five days, and each student can have up to five active at a time.</p></div>
+<div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/></svg><h3>Verified accounts</h3><p>You need a verified email to post. Other students see only what they need to decide.</p></div>
+<div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H8l-4 4z"/></svg><h3>Private chat after a match</h3><p>Message your partner inside the app to plan the visit to the hostel office.</p></div>
+<div class="feat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h12l4 4v12H4z"/><path d="M8 12h8M8 16h5"/></svg><h3>Assistant with citations</h3><p>Answers come only from official LPU documents. When the documents don't cover a question, it says so.</p></div>
+</div>
+</section>
+
+<section id="how">
+<h2>How a swap works</h2>
+<p class="sub">Click through the steps to see what each student sees.</p>
+<div class="flow">
+<div class="steps" role="tablist" id="steps"></div>
+<div class="stage" id="stage" role="tabpanel" aria-live="polite"></div>
+</div>
+</section>
+
+<section id="assistant">
+<h2>What the assistant knows</h2>
+<p class="sub">The assistant searches 635 passages from LPU's own residence pages and PDFs, and every answer links back to the document it came from.</p>
+<div class="stats">
+<div class="stat"><b>635</b><small>indexed passages</small></div>
+<div class="stat"><b>8</b><small>official LPU sources</small></div>
+<div class="stat"><b>14</b><small>hostels seeded (BH-1–8, GH-1–6)</small></div>
+<div class="stat"><b>31/31</b><small>end-to-end API checks passing</small></div>
+</div>
+<div class="bars" id="bars"></div>
+<p class="note">Bars show the number of indexed passages from each source.</p>
+</section>
+
+<section id="tech">
+<h2>Architecture</h2>
+<p class="sub">A Flutter app signs in with Firebase. Every write goes through a FastAPI service on Render, which applies the swap rules inside Firestore transactions.</p>
+<div class="arch">
+<svg viewBox="0 0 900 260" width="100%" role="img" aria-label="Architecture diagram" style="min-width:640px;font-family:inherit">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g fill="none" stroke="currentColor" stroke-opacity=".5" stroke-width="1.5" color="currentColor">
+<rect x="20" y="90" width="170" height="80" rx="12"/><rect x="330" y="90" width="210" height="80" rx="12"/>
+<rect x="680" y="20" width="200" height="64" rx="12"/><rect x="680" y="108" width="200" height="64" rx="12"/><rect x="680" y="196" width="200" height="52" rx="12"/>
+<path d="M190 130H326" marker-end="url(#ar)"/><path d="M540 115L676 55" marker-end="url(#ar)"/><path d="M540 135H676" marker-end="url(#ar)"/><path d="M540 155L676 220" marker-end="url(#ar)"/>
+<path d="M105 90C105 30 600 20 676 40" stroke-dasharray="4 4" marker-end="url(#ar)"/>
+</g>
+<g fill="currentColor" font-size="15" text-anchor="middle">
+<text x="105" y="125" font-weight="600">Flutter app</text><text x="105" y="147" font-size="12" opacity=".7">Android · Riverpod</text>
+<text x="435" y="125" font-weight="600">FastAPI on Render</text><text x="435" y="147" font-size="12" opacity=".7">rules · matching · expiry job</text>
+<text x="780" y="50" font-weight="600">Firebase</text><text x="780" y="70" font-size="12" opacity=".7">Auth + Firestore</text>
+<text x="780" y="138" font-weight="600">Groq LLM</text><text x="780" y="158" font-size="12" opacity=".7">gpt-oss-120b</text>
+<text x="780" y="227" font-weight="600">Policy index</text>
+<text x="250" y="122" font-size="12" opacity=".7">ID token</text><text x="360" y="40" font-size="12" opacity=".7">sign-in, live reads</text>
+</g>
+</svg>
+</div>
+</section>
+
+<section>
+<div class="disclaimer"><b>Important.</b> HostelSwap is a student project. It is not run by LPU, and it does not approve or carry out hostel allotment changes. Confirm every swap with the LPU Residential Services office, and check fees and deadlines in the official documents.</div>
+</section>
+</div>
+<footer><div class="wrap">HostelSwap · <a href="https://github.com/Shreeyanshjanu/HostelSwap">GitHub</a> · Policy sources: <a href="https://www.lpu.in/student-services/residence.php">LPU Residence</a></div></footer>
+
+<script>
+const steps=[
+["Post a request","You post the hostel you have (BH-3) and the one you want (BH-6). The request stays open for 5 days.",["Posted · BH-3 → BH-6","Not yet posted"]],
+["See matches","The server only shows students with the opposite request: someone in BH-6 who wants BH-3.",["Sees 1 match","Sees you as a match"]],
+["Send interest","You send interest. Your partner gets a notification, but no contact details are shared yet.",["Interest sent","Interest received"]],
+["Mutual confirm","Your partner accepts, and then both of you confirm. A match exists only after both confirmations.",["Confirmed ✓","Confirmed ✓"]],
+["Chat & visit office","A private chat opens so you can plan your visit to the hostel office, which approves the change.",["Chat open","Chat open"]],
+];
+const S=document.getElementById('steps'),T=document.getElementById('stage');
+function show(i){[...S.children].forEach((b,j)=>b.setAttribute('aria-selected',j===i));const [t,d,[a,b]]=steps[i];
+T.innerHTML=`<h3>${t}</h3><p>${d}</p><div class="duo"><div class="who"><b>You</b><div class="pill">BH-3</div><div class="st">${a}</div></div><div class="arrow">⇄</div><div class="who"><b>Partner</b><div class="pill warm">BH-6</div><div class="st">${b}</div></div></div>`}
+steps.forEach((s,i)=>{const b=document.createElement('button');b.role='tab';b.innerHTML=`<span>${i+1}</span>${s[0]}`;b.onclick=()=>show(i);S.appendChild(b)});show(0);
+const data=[["Prospectus Part C",390],["SDG 11 page",71],["Anti-harassment",45],["Intl. resident rules",35],["Residence page",34],["Refund policies",35],["Residential conditions",13],["Unofficial blog",12]];
+const B=document.getElementById('bars');
+data.forEach(([l,v])=>B.insertAdjacentHTML('beforeend',`<div class="bar-row"><span>${l}</span><div class="bar-track"><div class="bar-fill" data-v="${v}"></div></div><span>${v}</span></div>`));
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){B.querySelectorAll('.bar-fill').forEach(f=>f.style.width=f.dataset.v/3.9+'%');o.disconnect()}}).observe(B);
+</script>
+</body>
+</html>

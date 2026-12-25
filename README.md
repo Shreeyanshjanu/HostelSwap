@@ -1,213 +1,138 @@
-🏠 HostelSwap – Hostel Room Swap Matchmaker
+<div align="center">
 
-![Flutter](https://img.shields.io/badge/Flutter-3.24-blue?logo=flutter)
-![FastAPI](https://img.shields.io/badge/FastAPI-0.115-green?logo=fastapi)
-![Supabase](https://img.shields.io/badge/Supabase-2.0-3ECF8E?logo=supabase)
-![OpenAI](https://img.shields.io/badge/OpenAI-GPT--4o--mini-412991?logo=openai)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+# 🏠 HostelSwap
 
-## 📌 Overview
+**Find a verified student who wants your hostel room, and swap only when both of you agree.**
 
-HostelSwap is a Flutter‑based mobile and web application that solves the chaotic hostel room‑shifting problem faced by students. Instead of spamming WhatsApp groups with "Anyone want BH‑1?", students can use a dedicated matchmaking platform to post, browse, and find compatible swap partners — all while keeping their contact information private until they choose to reveal it.
+[![Website](https://img.shields.io/badge/Website-live-1f6f54?style=for-the-badge&logo=githubpages&logoColor=white)](https://shreeyanshjanu.github.io/HostelSwap/)
+[![Download APK](https://img.shields.io/badge/Android-Download%20APK-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://github.com/Shreeyanshjanu/HostelSwap/releases/latest)
+[![API](https://img.shields.io/badge/API-Render-46E3B7?style=for-the-badge&logo=render&logoColor=black)](https://hostelswap-api.onrender.com/health)
 
-🎯 **Goal:** Make hostel shifting simple, transparent, and stress‑free.
+![Flutter](https://img.shields.io/badge/Flutter-02569B?logo=flutter&logoColor=white)
+![Dart](https://img.shields.io/badge/Dart-0175C2?logo=dart&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
+![Firebase](https://img.shields.io/badge/Firebase-Auth%20%2B%20Firestore-FFCA28?logo=firebase&logoColor=black)
+![Groq](https://img.shields.io/badge/LLM-Groq%20gpt--oss--120b-F55036)
+![Tests](https://img.shields.io/badge/e2e%20checks-31%2F31%20passing-brightgreen)
+
+🌐 **Website:** https://shreeyanshjanu.github.io/HostelSwap/ (interactive walkthrough of the swap flow)
+
+</div>
+
+> ⚠️ **Disclaimer:** HostelSwap is a student project. It is **not** run by LPU, and it does **not** approve or carry out hostel allotment changes. Every swap has to be approved by the LPU Residential Services office.
+
+---
 
 ## ✨ Features
 
-| Feature | Description |
-|---|---|
-| 🤖 AI‑Powered Request Intake | Type naturally — the LLM extracts hostel, AC type, and seater capacity. |
-| 🔍 Smart Dashboard & Filters | Browse requests filtered by hostel, AC, seater, and gender. |
-| ❤️ Express Interest | Click once to show interest; duplicate applications are prevented. |
-| 📱 Applicant Management | Requester sees a list of applicants with real‑time push notifications (FCM). |
-| 🔒 Privacy‑Preserving Contact Reveal | Phone numbers are hidden until the requester explicitly reveals them. |
-| ✅ Finalise & Auto‑Cleanup | Select the best applicant; others are auto‑notified when the request is fulfilled. |
-| ⏳ Request Lifecycle | Withdraw anytime; inactive requests auto‑delete after 5 days. |
-| 📚 RAG‑Powered Policy Assistant | Ask about hostel rules — the bot answers using your official documents (Retrieval‑Augmented Generation). |
-| 🌐 Multi‑Language | Supports English, Hindi, Tamil, and Telugu (translation via OpenAI). |
-| 📱 Cross‑Platform | Works on Web, Android, and iOS with a single Flutter codebase. |
+| | Feature | How it works |
+|---|---|---|
+| 🔁 | **Reciprocal matching** | You only see students who have the hostel you want and want the one you have |
+| 🤝 | **Mutual confirmation** | Interest alone never creates a match. Both students have to confirm |
+| ⏳ | **5-day expiry** | Requests close automatically (a server job runs every 15 minutes) |
+| 🔢 | **Up to 5 active requests** | Checked inside a Firestore transaction |
+| ✅ | **Verified accounts** | You need a verified email before you can post |
+| 🔒 | **Privacy** | Students who aren't part of your swap never see your personal details. Client writes are blocked by Firestore rules |
+| 💬 | **Private chat** | Opens only after both students confirm |
+| 🤖 | **Cited policy assistant** | Answers come only from official LPU documents, always in English. If the documents don't cover a question, it says so |
 
 ## 🏗️ Architecture
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                         FLUTTER APP                             │
-├─────────────────────────────────────────────────────────────────┤
-│  ┌──────────────────────┐    ┌──────────────────────────────┐  │
-│  │   Supabase Direct    │    │   FastAPI (via ngrok/cloud)  │  │
-│  │   (Realtime DB)      │    │   (Chatbot + RAG + FCM)      │  │
-│  └──────────────────────┘    └──────────────────────────────┘  │
-└─────────────────────────────────────────────────────────────────┘
-                              │
-                              ▼
-┌─────────────────────────────────────────────────────────────────┐
-│                    FASTAPI BACKEND                              │
-├─────────────────────────────────────────────────────────────────┤
-│  ┌──────────────┐  ┌──────────────┐  ┌─────────────────────┐  │
-│  │  Supabase    │  │  ChromaDB    │  │  OpenAI API         │  │
-│  │  (CRUD)      │  │  (Vectors)   │  │  (LLM + RAG)        │  │
-│  └──────────────┘  └──────────────┘  └─────────────────────┘  │
-│  ┌──────────────┐  ┌──────────────┐                           │
-│  │  FCM Backend │  │  Scheduler   │                           │
-│  │ (Notif.)     │  │ (Auto‑Delete)│                           │
-│  └──────────────┘  └──────────────┘                           │
-└─────────────────────────────────────────────────────────────────┘
+```mermaid
+flowchart LR
+  A[📱 Flutter app<br/>Riverpod] -- Firebase ID token --> B[⚡ FastAPI<br/>Render]
+  A -. sign-in and live reads .-> F[(🔥 Firebase<br/>Auth + Firestore)]
+  B -- transactions --> F
+  B -- RAG prompt --> G[🧠 Groq LLM]
+  B -- vector search --> I[(📚 Policy index<br/>635 passages)]
 ```
 
-## 🧰 Tech Stack
+## 🔄 Swap lifecycle
 
-| Layer | Technology | Purpose |
-|---|---|---|
-| Frontend | Flutter + Riverpod | Cross‑platform UI with reactive state |
-| Backend | FastAPI (Python) | Async API, AI parsing, RAG orchestration |
-| Database | Supabase (PostgreSQL) | Cloud database + real‑time subscriptions |
-| Vector DB | ChromaDB | Local storage of document embeddings |
-| Embeddings | all‑MiniLM‑L6‑v2 (Sentence‑Transformers) | Free, CPU‑friendly, no API cost |
-| LLM | OpenAI GPT‑4o‑mini | Intent classification, structured extraction, RAG generation |
-| Push Notifications | Firebase Cloud Messaging | Real‑time alerts |
-| Tunneling | ngrok / Cloudflare Tunnel | Expose local dev server |
+```mermaid
+stateDiagram-v2
+  [*] --> Active: post request
+  Active --> Expired: after 5 days
+  Active --> Cancelled: owner cancels
+  Active --> InterestSent: other student sends interest
+  InterestSent --> Active: declined or withdrawn
+  InterestSent --> PendingConfirm: accepted
+  PendingConfirm --> Matched: both confirm
+  Matched --> Completed: hostel office approves
+  Matched --> Cancelled: either cancels
+```
 
-## 🚀 Getting Started
+```mermaid
+sequenceDiagram
+  participant A as Student A (BH-3 → BH-6)
+  participant S as HostelSwap API
+  participant B as Student B (BH-6 → BH-3)
+  A->>S: POST /v1/requests
+  B->>S: GET /v1/requests/{id}/matches
+  B->>S: POST interest
+  S-->>A: notification (no contact info)
+  A->>S: accept + confirm
+  B->>S: confirm
+  S-->>A: match + private chat
+  S-->>B: match + private chat
+```
 
-### Prerequisites
+## 📊 Knowledge base
 
-- Python 3.10+
-- Flutter SDK (with Chrome/Edge for web)
-- Supabase account (free tier)
-- OpenAI API Key (from [platform.openai.com](https://platform.openai.com))
-- Firebase project (for push notifications – optional for development)
+```mermaid
+pie title Indexed passages by source (635 total)
+  "Prospectus Part C" : 390
+  "SDG 11 page" : 71
+  "Anti-harassment" : 45
+  "Intl. resident guidelines" : 35
+  "Residence page" : 34
+  "Refund policies" : 35
+  "Residential conditions" : 13
+  "Unofficial blog posts" : 12
+```
 
-### Backend Setup
+Sources include the [LPU Residence page](https://www.lpu.in/student-services/residence.php), the [Conditions for availing residential facility](https://www.lpu.in/lpu-assets/download/conditions-for-availing-residential-facility.pdf), the [Prospectus Part C](https://www.lpu.in/lpu-assets/download/prospectus/guidelines-and-application-forms-part-c.pdf) and the [refund policy](https://www.lpu.in/downloads/refund-policy-general.pdf). Embeddings use `all-MiniLM-L6-v2` through ONNX/fastembed, with no PyTorch, so the backend fits in Render's 512 MB free tier.
+
+## 📁 Project structure
+
+```
+backend/      FastAPI app (core, routers, services, rag, llm), tests, rag_index/
+frontend/     Flutter Android app (16 screens)
+firebase/     Firestore rules and indexes
+docs/         Static website (GitHub Pages)
+render.yaml   Render Blueprint
+```
+
+## 🚀 Run locally
 
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/hostelswap.git
-cd hostelswap/backend
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate   # On Windows: venv\Scripts\activate
-
-# Install dependencies
+# Backend
+cd backend
 pip install -r requirements.txt
-
-# Copy environment variables
-cp .env.example .env
-# Edit .env with your Supabase URL, anon key, OpenAI API key, etc.
-
-# Run the FastAPI server
+cp .env.example .env          # add GROK_API_KEY (Groq key)
+# place the Firebase service-account JSON at backend/firebase-credentials.json
 uvicorn app.main:app --reload
+
+# App
+cd frontend
+echo {"API_BASE_URL":"http://127.0.0.1:8000","FIRESTORE_DATABASE_ID":"default"} > env.json
+flutter run --dart-define-from-file=env.json
 ```
 
-> **Note:** The server will use sample RAG data if you don't provide a hostel policy PDF. Place your own PDF at `docs/hostel_policy.pdf` to enable real policy queries.
+## ☁️ Deploy the backend to Render
 
-### Frontend Setup
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Shreeyanshjanu/HostelSwap)
 
-```bash
-cd ../frontend
-
-# Install Flutter dependencies
-flutter pub get
-
-# Update API configuration
-# Edit lib/config/api_config.dart – set baseUrl to your backend URL
-# Edit lib/config/app_constants.dart – add Supabase credentials
-
-# Run the app
-flutter run -d chrome          # Web
-# flutter run -d android        # Android
-# flutter run -d ios            # iOS (macOS only)
-```
-
-## 📲 Usage Walkthrough
-
-1. **Login** – Enter your College ID and select your Gender.
-2. **Post a Request** – Use the chatbot (or the manual form) to describe your swap desire:
-   > "I have BH‑2 Non‑AC 3‑seater, want BH‑1 AC 2‑seater."
-3. **Browse** – Filter requests by hostel, AC, and seater type.
-4. **Express Interest** – Click "Express Interest" on any compatible request.
-5. **Manage Applicants** – If you're the requester, you'll see a list of applicants.
-6. **Reveal Contact** – Choose a student and reveal their phone number (they'll also see yours).
-7. **Finalise** – Move to WhatsApp to finalise the swap, then click "Finalise Swap" in the app to close the request.
+When prompted, set two secrets: `GROK_API_KEY` and `FIREBASE_CREDENTIALS_JSON` (paste the full service-account JSON). Never commit either one.
 
 ## 🧪 Testing
 
-### Test the Backend (with curl)
+- `python backend/tests/e2e_flow.py`: 31/31 checks covering matching, the request cap, expiry, mutual confirmation, privacy (403 on another student's profile) and chat
+- Manual testing was done on a physical moto g85 5G
 
-```bash
-# Health check
-curl http://localhost:8000/health
+## ⚠️ Known limitations
 
-# RAG query
-curl -X POST http://localhost:8000/rag/query \
-  -H "Content-Type: application/json" \
-  -d '{"query": "What is the deadline for hostel shift?"}'
-
-# Chatbot (swap request)
-curl -X POST http://localhost:8000/chat \
-  -H "Content-Type: application/json" \
-  -d '{"user_id":"2024CS101", "message":"I have BH-2 Non-AC 3-seater, want BH-1 AC 2-seater"}'
-```
-
-### Test the Frontend
-
-Use the built‑in Test Connection screen (click the network icon in the AppBar) to verify backend connectivity.
-
-The Dashboard and My Requests screens allow full CRUD operations.
-
-## 📁 Project Structure
-
-```
-hostelswap/
-├── backend/
-│   ├── app/
-│   │   ├── main.py               # FastAPI entry point
-│   │   ├── database.py           # Supabase client
-│   │   ├── models/               # Pydantic models
-│   │   ├── services/             # Supabase & FCM services
-│   │   ├── rag/                  # RAG pipeline (loader, embeddings, vector store, LLM handler)
-│   │   └── utils/                # Validators
-│   ├── docs/                     # Hostel policy PDFs
-│   ├── chroma_db/                # Vector DB storage (auto‑generated)
-│   ├── .env                      # Environment variables
-│   └── requirements.txt
-└── frontend/
-    ├── lib/
-    │   ├── main.dart
-    │   ├── config/               # API & app constants
-    │   ├── models/               # Data models (User, Request, Interest)
-    │   ├── providers/            # Riverpod state providers
-    │   ├── screens/              # Login, Dashboard, My Requests, Chatbot, etc.
-    │   ├── services/             # Supabase, FCM, ApiService, StorageService
-    │   ├── widgets/              # Reusable UI components
-    │   └── utils/                # Helpers (responsive, validators)
-    ├── assets/
-    ├── pubspec.yaml
-    └── ...
-```
-
-## 🤝 Contributing
-
-Contributions are welcome! Please open an issue or submit a pull request.
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add some amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
-
-## 📄 License
-
-Distributed under the MIT License. See `LICENSE` for more information.
-
-## 📧 Contact
-
- – shreeyansh and harshit pandey
-
-
-## 🙏 Acknowledgements
-
-- **OpenAI** – for the LLM API
-- **Supabase** – for the real‑time backend
-- **Flutter** – for the amazing cross‑platform framework
-- **Sentence‑Transformers** – for the embedding model
+- On Render's free tier the server sleeps when idle, so the first request can take about 50 seconds
+- One LPU PDF is a scan with no text layer, so it isn't indexed
+- Push notifications are shown in the app only (no FCM yet)
